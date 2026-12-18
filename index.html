@@ -17,6 +17,16 @@ dialog::backdrop{background:#000a}.note{color:#aebfd4;font-size:14px;line-height
 
 /* Desktop: SOE banners 800x150, centred; mobile uses taller banner image */
 @media(min-width:801px){.banner{width:800px;max-width:100%;margin-left:auto;margin-right:auto;background:#041a3a}.banner img{width:800px;max-width:100%;height:150px;object-fit:cover;object-position:center;display:block}.adslot{width:800px;max-width:100%;height:150px;box-sizing:border-box;margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:center;padding:10px 26px}}
+
+/* Burmese text wrap fix 2026-12-18 */
+html,body{overflow-x:hidden;max-width:100%}
+main,.hero,.hero>*,.synopsis,.adslot,.meta-table,.footer-grid,.footer-grid>*,.grid,.card,.card .meta{min-width:0;max-width:100%}
+.hero{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.synopsis,.adslot,.footer-grid p,.footer-grid a,.meta-table td,h1,h2,.card b,.card span{overflow-wrap:anywhere;word-break:break-word}
+img,picture{max-width:100%}
+.banner picture{display:block}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+@media(max-width:700px){main{padding:12px}.hero{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}.synopsis{text-align:left;font-size:15px;line-height:1.85}.adslot{padding:18px 12px}.meta-table{width:100%;table-layout:fixed}.meta-table td{padding:7px 8px 7px 0}.dl{max-width:100%;text-align:center}}
 </style></head><body>
 <header><div class="logo">Movie<span>Mall</span><span style="font-size:16px">MM</span></div><nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#movies">Series</a><a href="https://t.me/moviemall2026">Contact</a></nav>
 <input class="search" id="q" placeholder="ရုပ်ရှင်ရှာရန်..." oninput="filterCards()"></header>
