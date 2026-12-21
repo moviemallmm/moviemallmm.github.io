@@ -74,6 +74,13 @@ img,picture{max-width:100%}
 .view-all-wrap{display:flex;justify-content:center;margin:18px 0 6px}
 .view-all-btn{background:#c9a227;color:#07182e;border:0;border-radius:10px;padding:12px 34px;font-weight:800;font-size:15px;cursor:pointer}
 .view-all-btn:hover{background:#dcb63a}
+
+/* Banner alignment fix 2026-12-21: top/middle/bottom banners align to main column edges */
+@media(min-width:1024px){
+ main>.banner,main>.adslot{width:min(800px,calc(100% - 268px));margin-left:max(0px,calc((100% - 268px - 800px)/2));margin-right:auto}
+ main>.banner img{width:100%}
+ .main-col>.adslot{width:min(800px,100%)}
+}
 </style></head><body>
 <header><div class="logo">Movie<span>Mall</span><span style="font-size:16px">MM</span></div><nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#movies">Series</a><a href="https://t.me/moviemall2026">Contact</a></nav>
 <input class="search" id="q" placeholder="ရုပ်ရှင်ရှာရန်..." oninput="filterCards()"></header>
