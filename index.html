@@ -68,6 +68,12 @@ img,picture{max-width:100%}
  .side-col .side-ad{min-height:420px}
 }
 @media(max-width:1023px){.side-col{flex:none;width:100%}}
+
+/* Movies View All: first 10 (5x2 desktop) 2026-12-21 */
+.movies-grid.collapsed:not(.searching) .card:nth-child(n+11){display:none}
+.view-all-wrap{display:flex;justify-content:center;margin:18px 0 6px}
+.view-all-btn{background:#c9a227;color:#07182e;border:0;border-radius:10px;padding:12px 34px;font-weight:800;font-size:15px;cursor:pointer}
+.view-all-btn:hover{background:#dcb63a}
 </style></head><body>
 <header><div class="logo">Movie<span>Mall</span><span style="font-size:16px">MM</span></div><nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#movies">Series</a><a href="https://t.me/moviemall2026">Contact</a></nav>
 <input class="search" id="q" placeholder="ရုပ်ရှင်ရှာရန်..." oninput="filterCards()"></header>
@@ -84,7 +90,7 @@ img,picture{max-width:100%}
 </div>
 <div class="adslot"><a href="tel:09757714123" style="color:inherit;text-decoration:none">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
 <h2>🎬 Movies</h2>
-<div class="grid"><article class="card" data-title="mayday"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/mayday.html"><img src="posters/mayday.webp" alt="Mayday poster" loading="lazy"></a></div><div class="meta"><b>Mayday</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/mayday.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
+<div class="grid movies-grid collapsed" id="moviesGrid"><article class="card" data-title="mayday"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/mayday.html"><img src="posters/mayday.webp" alt="Mayday poster" loading="lazy"></a></div><div class="meta"><b>Mayday</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/mayday.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="project hail mary"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/project-hail-mary.html"><img src="posters/project-hail-mary.webp" alt="Project Hail Mary poster" loading="lazy"></a></div><div class="meta"><b>Project Hail Mary</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/project-hail-mary.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="obsession"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/obsession.html"><img src="posters/obsession.webp" alt="Obsession poster" loading="lazy"></a></div><div class="meta"><b>Obsession</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/obsession.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="michael"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/michael.html"><img src="posters/michael.webp" alt="Michael poster" loading="lazy"></a></div><div class="meta"><b>Michael</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/michael.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
@@ -133,6 +139,7 @@ img,picture{max-width:100%}
 <article class="card" data-title="sisu: road to revenge"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/sisu-road-to-revenge.html"><img src="posters/sisu-road-to-revenge.webp" alt="Sisu: Road to Revenge poster" loading="lazy"></a></div><div class="meta"><b>Sisu: Road to Revenge</b><span>2025 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/sisu-road-to-revenge.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="greenland 2: migration"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/greenland-2-migration.html"><img src="posters/greenland-2-migration.webp" alt="Greenland 2: Migration poster" loading="lazy"></a></div><div class="meta"><b>Greenland 2: Migration</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/greenland-2-migration.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 </div>
+<div class="view-all-wrap" id="viewAllWrap"><button type="button" class="view-all-btn" id="viewAllBtn" onclick="toggleMovies()" aria-expanded="false">View All</button></div>
 </div>
 <aside class="side-col">
 <div class="side-ad"><a href="tel:09757714123">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
@@ -146,5 +153,6 @@ img,picture{max-width:100%}
 <a class="banner" href="https://www.tiktok.com/@soeshopping" target="_blank"><picture><source media="(max-width:800px)" srcset="banners/tiktok-mobile.webp?v=8"><img alt="SOE Shopping TikTok" src="banners/tiktok.webp?v=8"></picture></a>
 </main><footer class="site-footer"><div class="footer-grid"><div><div class="footer-logo">Movie<span>Mall</span><span style="font-size:16px">MM</span></div><p>Copyright © 2026 MovieMallMM. မြန်မာစာတန်းထိုး ရုပ်ရှင်များကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ ရှာဖွေကြည့်ရှုနိုင်ရန် စုစည်းဖော်ပြထားခြင်း ဖြစ်ပါသည်။ ရုပ်ရှင်အမည်၊ poster နှင့် သက်ဆိုင်ရာ အကြောင်းအရာများသည် မူရင်းပိုင်ရှင်များ၏ မူပိုင်ခွင့်ဖြစ်ပြီး MovieMallMM က ပိုင်ဆိုင်ကြောင်း မဆိုလိုပါ။ မူပိုင်ခွင့်ဆိုင်ရာ ကိစ္စရပ်ရှိပါက ဆက်သွယ်အကြောင်းကြားနိုင်ပါသည်။</p></div><div><h3>Quick Links</h3><a href="index.html">Home</a><a href="#movies">Movies</a></div><div><h3>Support</h3><a href="tel:09757714123">Contact Us<br>ဖုန်း / Viber 09757714123</a><a href="https://t.me/moviemall2026" target="_blank" rel="noopener">Telegram @moviemall2026</a></div><div><h3>Legal</h3><a href="#privacy-policy">Privacy Policy &amp; Terms</a><a href="#dmca">DMCA</a></div></div><div class="footer-bottom" id="privacy-policy"><span>© 2026 MovieMallMM Movies. All rights reserved.</span><span id="dmca">Made with ❤️ for movie lovers &nbsp; Version <b>1.0.0</b></span></div></footer>
 <script>
-function filterCards(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.title.includes(q)?'':'none')}
+function toggleMovies(){const g=document.getElementById('moviesGrid'),b=document.getElementById('viewAllBtn');const collapsed=g.classList.toggle('collapsed');b.textContent=collapsed?'View All':'Show Less';b.setAttribute('aria-expanded',collapsed?'false':'true');if(collapsed)document.getElementById('moviesGrid').scrollIntoView({block:'start'})}
+function filterCards(){const q=document.getElementById('q').value.toLowerCase();const g=document.getElementById('moviesGrid');g.classList.toggle('searching',q.length>0);document.getElementById('viewAllWrap').style.display=q.length>0?'none':'';document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.title.includes(q)?'':'none')}
 </script></body></html>
