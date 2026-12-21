@@ -29,7 +29,7 @@ img,picture{max-width:100%}
 @media(max-width:700px){main{padding:12px}.hero{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}.synopsis{text-align:left;font-size:15px;line-height:1.85}.adslot{padding:18px 12px}.meta-table{width:100%;table-layout:fixed}.meta-table td{padding:7px 8px 7px 0}.dl{max-width:100%;text-align:center}}
 
 /* Trending: 6 per row on desktop, smaller cards 2026-12-21 */
-@media(min-width:801px){.trending-grid{grid-template-columns:repeat(6,minmax(0,1fr));max-width:980px;margin-left:auto;margin-right:auto}}
+@media(min-width:801px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));max-width:980px;margin-left:auto;margin-right:auto}main>h1,main>h2{max-width:980px;margin-left:auto;margin-right:auto}}
 
 /* Trending sidebar ad 2026-12-21 */
 .trending-wrap{display:flex;gap:16px;align-items:flex-start}
@@ -52,20 +52,36 @@ img,picture{max-width:100%}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px}
 .tag-list span{background:#07182e;border:1px solid #c9a22755;color:#dbe7f5;border-radius:99px;padding:5px 9px;font-size:12px}
 @media(max-width:1099px){.side-col{flex:none;width:100%}.side-col .side-ad{min-height:120px}}
+
+/* Main column + sidebar (HomieTV-style layout, MovieMallMM) 2026-12-21 */
+.layout-wrap{display:block}
+.main-col{min-width:0}
+.layout-wrap .grid{max-width:none;margin-left:0;margin-right:0}
+.layout-wrap h1,.layout-wrap h2{max-width:none;margin-left:0;margin-right:0}
+.side-col{margin-top:18px}
+.side-col .side-ad{min-height:180px}
+@media(min-width:1024px){
+ main{max-width:1240px}
+ .layout-wrap{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:20px;align-items:start}
+ .layout-wrap .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+ .side-col{margin-top:64px;position:sticky;top:84px}
+ .side-col .side-ad{min-height:420px}
+}
+@media(max-width:1023px){.side-col{flex:none;width:100%}}
 </style></head><body>
 <header><div class="logo">Movie<span>Mall</span><span style="font-size:16px">MM</span></div><nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#movies">Series</a><a href="https://t.me/moviemall2026">Contact</a></nav>
 <input class="search" id="q" placeholder="ရုပ်ရှင်ရှာရန်..." oninput="filterCards()"></header>
 <main>
 <a class="banner" href="https://t.me/soeshopping" target="_blank"><picture><source media="(max-width:800px)" srcset="banners/telegram-mobile.webp?v=12"><img alt="SOE Shopping Telegram" src="banners/telegram.webp?v=12"></picture></a>
 <div class="adslot"><a href="tel:09757714123" style="color:inherit;text-decoration:none">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
-<div class="trending-wrap"><div class="trending-main"><h1 id="movies">🔥 Trending Movies · မြန်မာစာတန်းထိုး ရုပ်ရှင်များ</h1>
+<div class="layout-wrap"><div class="main-col">
+<h1 id="movies">🔥 Trending Movies · မြန်မာစာတန်းထိုး ရုပ်ရှင်များ</h1>
 <div class="grid trending-grid" id="grid"><article class="card" data-title="chappie"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/chappie.html"><img src="posters/chappie.webp" alt="Chappie poster" loading="lazy"></a></div><div class="meta"><b>Chappie</b><span>2015 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/chappie.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="drishyam: the conclusion"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/drishyam-the-conclusion.html"><img src="posters/drishyam-the-conclusion.webp" alt="Drishyam: The Conclusion poster" loading="lazy"></a></div><div class="meta"><b>Drishyam: The Conclusion</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/drishyam-the-conclusion.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="fall"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/fall.html"><img src="posters/fall.webp" alt="Fall poster" loading="lazy"></a></div><div class="meta"><b>Fall</b><span>2022 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/fall.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="fall 2: deadpoint"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/fall-2-deadpoint.html"><img src="posters/fall-2-deadpoint.webp" alt="Fall 2: Deadpoint poster" loading="lazy"></a></div><div class="meta"><b>Fall 2: Deadpoint</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/fall-2-deadpoint.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="ice cream man"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/ice-cream-man.html"><img src="posters/ice-cream-man.webp" alt="Ice Cream Man poster" loading="lazy"></a></div><div class="meta"><b>Ice Cream Man</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/ice-cream-man.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
-<article class="card" data-title="michael"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/michael.html"><img src="posters/michael.webp" alt="Michael poster" loading="lazy"></a></div><div class="meta"><b>Michael</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/michael.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
-</div></div><div class="side-col"><aside class="side-ad"><a href="tel:09757714123">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></aside><section class="side-box"><h3>Genres</h3><div class="side-tabs"><span class="on">Movies</span><span>TV Shows</span></div><ul><li><span>Action</span><b>19</b></li><li><span>Thriller</span><b>19</b></li><li><span>Drama</span><b>17</b></li><li><span>Sci-Fi</span><b>10</b></li><li><span>Comedy</span><b>7</b></li><li><span>Horror</span><b>6</b></li><li><span>Crime</span><b>5</b></li><li><span>Survival</span><b>5</b></li><li><span>War</span><b>4</b></li><li><span>Adventure</span><b>4</b></li></ul></section><section class="side-box"><h3>Tags</h3><div class="side-tabs"><span class="on">Movies</span><span>TV Shows</span></div><div class="tag-list"><span>မြန်မာစာတန်းထိုး · 53</span><span>2026 · 36</span><span>2025 · 5</span></div></section></div></div>
+</div>
 <div class="adslot"><a href="tel:09757714123" style="color:inherit;text-decoration:none">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
 <h2>🎬 Movies</h2>
 <div class="grid"><article class="card" data-title="mayday"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/mayday.html"><img src="posters/mayday.webp" alt="Mayday poster" loading="lazy"></a></div><div class="meta"><b>Mayday</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/mayday.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
@@ -116,6 +132,15 @@ img,picture{max-width:100%}
 <article class="card" data-title="predator: badlands"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/predator-badlands.html"><img src="posters/predator-badlands.webp" alt="Predator: Badlands poster" loading="lazy"></a></div><div class="meta"><b>Predator: Badlands</b><span>2025 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/predator-badlands.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="sisu: road to revenge"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/sisu-road-to-revenge.html"><img src="posters/sisu-road-to-revenge.webp" alt="Sisu: Road to Revenge poster" loading="lazy"></a></div><div class="meta"><b>Sisu: Road to Revenge</b><span>2025 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/sisu-road-to-revenge.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
 <article class="card" data-title="greenland 2: migration"><div class="poster"><span class="badge">မြန်မာစာတန်းထိုး</span><a href="movie/greenland-2-migration.html"><img src="posters/greenland-2-migration.webp" alt="Greenland 2: Migration poster" loading="lazy"></a></div><div class="meta"><b>Greenland 2: Migration</b><span>2026 · မြန်မာစာတန်းထိုး</span><a class="dl" href="movie/greenland-2-migration.html">အသေးစိတ်ကြည့်ရန်</a></div></article>
+</div>
+</div>
+<aside class="side-col">
+<div class="side-ad"><a href="tel:09757714123">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
+<div class="side-box"><h3>Genres</h3><div class="side-tabs"><span class="on">Movies</span><span>TV Shows</span></div><ul>
+<li><span>Action</span><b>19</b></li><li><span>Thriller</span><b>19</b></li><li><span>Drama</span><b>17</b></li><li><span>Sci-Fi</span><b>10</b></li><li><span>Comedy</span><b>7</b></li><li><span>Horror</span><b>6</b></li><li><span>Crime</span><b>5</b></li><li><span>Survival</span><b>5</b></li><li><span>War</span><b>4</b></li><li><span>Adventure</span><b>4</b></li>
+</ul></div>
+<div class="side-box"><h3>Tags</h3><div class="side-tabs"><span class="on">Movies</span><span>TV Shows</span></div><div class="tag-list"><span>မြန်မာစာတန်းထိုး · 53</span><span>2026 · 36</span><span>2025 · 5</span></div></div>
+</aside>
 </div>
 <div class="adslot"><a href="tel:09757714123" style="color:inherit;text-decoration:none">ဤနေရာတွင်ကြော်ငြာထည့်ရန် ဖုန်း / Viber 09757714123 သို့ဆက်သွယ်ပါ</a></div>
 <a class="banner" href="https://www.tiktok.com/@soeshopping" target="_blank"><picture><source media="(max-width:800px)" srcset="banners/tiktok-mobile.webp?v=8"><img alt="SOE Shopping TikTok" src="banners/tiktok.webp?v=8"></picture></a>
